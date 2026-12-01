@@ -1,0 +1,6 @@
+fold,chosen,inner_auc_rule,inner_auc_onepart_lambda,inner_auc_twopart_S1_mu,inner_auc_twopart_S2_mu,inner_auc_twopart_S2_lambda,inner_auc_twopart_ctx_S2_mu,outer_auc_chosen,n_outer
+0,twopart_S2_lambda,0.65,0.756,0.747,0.662,0.88,0.519,0.8994152046783626,104
+1,twopart_S2_lambda,0.644,0.728,0.721,0.629,0.869,0.474,0.951923076923077,233
+2,twopart_S2_lambda,0.627,0.729,0.713,0.641,0.867,0.549,0.9500241429261226,147
+3,twopart_S2_lambda,0.655,0.746,0.73,0.647,0.877,0.493,0.9057575757575758,133
+4,twopart_S2_lambda,0.624,0.844,0.836,0.772,0.915,0.586,0.8291873963515755,474

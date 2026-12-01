@@ -1,0 +1,11 @@
+# Licensed NBS data must never be committed
+data/nbs/*
+!data/nbs/README.md
+# Generated files (contain NBS-derived ward counts)
+paper_experiments/outputs/
+paper_experiments/revision/outputs/
+paper_experiments/revision3/outputs/
+paper_experiments/paper/
+__pycache__/
+*.pyc
+.DS_Store

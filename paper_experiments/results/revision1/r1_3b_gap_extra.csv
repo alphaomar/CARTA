@@ -1,0 +1,6 @@
+scorer,gap_AUC_pooled_fold_percentiles,d_vs_rule
+rule,0.6419723324555873,
+twopart_S1_lambda (v2 offset),0.7446933452014488,"+0.103 [+0.016, +0.196]"
+twopart_S1_lambda (totals-only offset),0.7455494566628342,"+0.104 [+0.014, +0.203]"
+twopart_S1_mu (totals-only offset),0.73509377047559,"+0.093 [+0.011, +0.182]"
+twopart_S2_lambda (totals-only offset),0.871963431368913,"+0.230 [+0.160, +0.303]"

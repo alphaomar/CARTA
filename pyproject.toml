@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "carta"
+version = "1.0.0"
+description = "Coverage-aware graph neural allocation of district business register totals to wards"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Alpha Omar Leigh", email = "25bf03004@stu.hit.edu.cn" },
+  { name = "Abdul Joseph Fofanah", email = "abdul.fofanah@griffithuni.edu.au" },
+  { name = "Fida Hussain Dahri", email = "fidahussain@stu.hit.edu.cn" },
+]
+keywords = ["graph neural networks", "learning from aggregates", "small-area estimation", "business registers", "official statistics"]
+dependencies = ["torch>=2.1", "numpy>=1.24", "pandas>=2.0", "scikit-learn>=1.3", "scipy>=1.10"]
+
+[project.optional-dependencies]
+paper = ["lightgbm>=4.0", "matplotlib>=3.7"]
+dev = ["pytest>=7"]
+
+[project.urls]
+Repository = "https://github.com/alphaomar/CARTA"
+
+[project.scripts]
+carta = "carta.__main__:main"
+
+[tool.setuptools]
+packages = ["carta"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::UserWarning"]

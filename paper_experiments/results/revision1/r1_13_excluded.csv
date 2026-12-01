@@ -1,0 +1,4 @@
+group,districts,wards,linked_records
+included (scoring),142,2938,148932.0
+excluded: mainland,33,392,54705.0
+excluded: Zanzibar,11,333,0.0

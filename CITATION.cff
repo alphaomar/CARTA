@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "CARTA: Coverage-aware graph neural allocation of district business register totals to wards"
+authors:
+  - family-names: Leigh
+    given-names: Alpha Omar
+    orcid: "https://orcid.org/0009-0009-1337-1904"
+    affiliation: "School of Computer Science and Technology, Harbin Institute of Technology"
+  - family-names: Fofanah
+    given-names: Abdul Joseph
+    orcid: "https://orcid.org/0000-0001-8742-9325"
+    affiliation: "School of Information and Communication Technology, Griffith University"
+  - family-names: Dahri
+    given-names: Fida Hussain
+    orcid: "https://orcid.org/0000-0003-1085-8759"
+    affiliation: "School of Computer Science and Technology, Harbin Institute of Technology"
+repository-code: "https://github.com/alphaomar/CARTA"
+license: MIT
+type: software

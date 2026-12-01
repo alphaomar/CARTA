@@ -1,0 +1,2 @@
+model,cov_AUC,cov_AUC_within_district
+supervised_lgbm_ward_labels,0.9299743880754928,0.9353421516251079

@@ -1,0 +1,18 @@
+result,check,N,value,note
+P1(iii),allocation preserves district totals: max |sum_i yhat_i - T_d|,186,1.8189894035458565e-12,
+P1(ii),E[y_i|T_d=t] vs t*lambda_i/Lambda_d: max abs error (Monte Carlo),55745,0.0036118187215770092,"district with 45 wards, t=8"
+P1(i),T_d ~ Poisson(Lambda_d): |mean(T)-Lambda_d| and |var(T)-Lambda_d|,400000,0.0074024999999995345,
+P2,allocation invariant to per-district rescaling of lambda: max abs change,3663,4.1028000501894e-12,
+P2,allocation equals T_d * softmax of log-intensity within district: max abs difference,3663,1.2597213322946786e-12,
+P3(i),dL_T/dlog(mu_i) = (lambda_i - yhat_i)/Z_T: max abs error,3663,5.136918564130344e-10,
+P3(ii),dL_T/da_i = (1-pi_i)(lambda_i - yhat_i)/Z_T: max abs error,3663,2.928963878888729e-11,
+P3(iii),dL_K/da_i = pi_i(1-pi_i)(1-K_d/Pi_d)/Z_K: max abs error,3663,3.218725199566341e-20,
+P3(iv),district sum of dL_T/dlog(mu_i) = (Lambda_d - T_d)/Z_T: max abs error,186,1.0408340855860843e-17,
+P4,"loss change after re-splitting (pi, mu) with lambda_i and Pi_d fixed (max abs)",135,1.2938539128981574e-09,
+P4,"Spearman(mu, admin records): fitted split / alternative split with identical loss",2303,0.5747511155142108,alternative = 0.706
+P5(i),E[1 - K_d/Pi_d] = 0 at the generating pi: max |mean|/s.e. over districts with random K_d,138,3.320146550944322,"4,000 simulated coverage draws"
+P5(ii),simulated Var(K_d) vs sum_i pi_i(1-pi_i): median relative error,176,0.015536769006748616,
+P5(ii),median ratio Var(K_d)/Pi_d = sum pi(1-pi)/sum pi (<= 1),186,0.16078220640598712,
+P6,mean size of 2-hop receptive field (wards),3663,9.64864864864865,
+P6,output change at a ward when only wards outside its 2-hop field change,3625,0.0,
+C(ost),"wall-clock seconds to train one two-part model (one fold, CPU)",1,11.901928186416626,

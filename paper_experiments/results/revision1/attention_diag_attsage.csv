@@ -1,0 +1,5 @@
+kind,layer,scope,n_edges,rel_att_enumerated_nbr,rel_att_unenumerated_nbr,spearman_relatt_vs_nbr_loglight,mean_max_weight
+attsage,L.0.att,all receivers,10621,0.9992327103974346,1.0152118922594715,-0.2347404708755955,0.24960406
+attsage,L.0.att,receivers in test districts,2914,0.9998646008809918,1.0108244746095605,-0.19262525845702724,0.23064794
+attsage,L.1.att,all receivers,10621,0.9996603753131453,1.006733213248206,-0.1599072825953346,0.2483048
+attsage,L.1.att,receivers in test districts,2914,0.999950988612981,1.0039181394709482,-0.27555855764806536,0.2300909
