@@ -5,6 +5,8 @@ data/nbs/*
 paper_experiments/outputs/
 paper_experiments/revision/outputs/
 paper_experiments/revision3/outputs/
+paper_experiments/revision4/outputs/
+paper_experiments/data/external/
 paper_experiments/paper/
 __pycache__/
 *.pyc

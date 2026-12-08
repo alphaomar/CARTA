@@ -1,25 +1,27 @@
 # executed inside r3_tables.py (shares m, f, sg, ci, O, PP)
 Rb = pd.read_csv(f'{O}/r3_eval_robust.csv').set_index('model')
-setting = [('all', 'All training districts'), ('frac0.5', '50\\% of training districts'), ('frac0.25', '25\\% of training districts'),
+ALLSET = [('all', 'All training districts'), ('frac0.5', '50\\% of training districts'), ('frac0.25', '25\\% of training districts'),
            ('region', 'Region totals only'), ('tnoise0.1', 'Noisy totals, $\\sigma=0.1$'), ('tnoise0.3', 'Noisy totals, $\\sigma=0.3$'),
            ('tnoise0.5', 'Noisy totals, $\\sigma=0.5$'), ('nolights', 'Without night lights'), ('nobld', 'Without building layers'),
            ('noghslwsf', 'Without GHSL and WSF')]
+setting = [x for x in ALLSET if x[0] not in ('frac0.5', 'frac0.25', 'region')]   # supervision levels are in Fig. 5
 KK = {'all': 'All', 'frac0.5': 'Half', 'frac0.25': 'Quarter', 'region': 'Region', 'tnoise0.1': 'NoiseLow', 'tnoise0.3': 'NoiseMid', 'tnoise0.5': 'NoiseHigh', 'nolights': 'NoLights', 'nobld': 'NoBld', 'noghslwsf': 'NoGhsl'}
 rr = Rb.loc['rule']; rows = [f"Rule (no training) & {f(rr.MAE, 1)} & {f(rr.cov_AUC, 2)} & {f(rr.gap_AUC, 2)} & {f(rr.MAE, 1)} & {f(rr.cov_AUC, 2)} & {f(rr.gap_AUC, 2)}\\\\", '\\midrule']
 def b(x, better): return f'\\textbf{{{x}}}' if better else x
-for k, lab in setting:
+for k, lab in ALLSET:
     cells = []
+    show = k in dict(setting)
     for s in ('S1', 'S2'):
         r = Rb.loc[f'carta_{s}_{k}']
         cells += [b(f(r.MAE, 1), r.MAE < rr.MAE), b(f(r.cov_AUC, 2), r.cov_AUC > rr.cov_AUC), b(f(r.gap_AUC, 2), r.gap_AUC > rr.gap_AUC)]
         tag = {'S1': 'Sone', 'S2': 'Stwo'}[s]; kk = KK[k]
         m(f'Rb{tag}{kk}Mae', f(r.MAE, 1)); m(f'Rb{tag}{kk}Cov', f(r.cov_AUC, 3)); m(f'Rb{tag}{kk}Gap', f(r.gap_AUC, 3))
-    rows.append(f"{lab} & " + ' & '.join(cells) + '\\\\')
-    if k in ('all', 'region', 'tnoise0.5'): rows.append('\\midrule')
+    if show: rows.append(f"{lab} & " + ' & '.join(cells) + '\\\\')
+    if k in ('all', 'tnoise0.5'): rows.append('\\midrule')
 m('RbRuleMae', f(rr.MAE, 2))
 tab = r"""\begin{table}[t]
 \centering
-\caption{Robustness of CARTA-S1 and CARTA-S2 (census-enumerated target; mean of three single seeds, not ensembles, so values differ slightly from Table~\ref{tab:main}). Noisy totals multiply each training district's $T_d$ by $\exp(\varepsilon)$, $\varepsilon\sim N(0,\sigma^2)$; held-out districts are allocated with the published totals. Bold: better than the rule.}
+\caption{Robustness of CARTA-S1 and CARTA-S2 (census-enumerated target; mean of three single seeds, not ensembles, so values differ slightly from Table~\ref{tab:main}; supervision levels are in Fig.~\ref{fig:supervision}). Noisy totals multiply each training district's $T_d$ by $\exp(\varepsilon)$, $\varepsilon\sim N(0,\sigma^2)$; held-out districts are allocated with the published totals. Bold: better than the rule.}
 \label{tab:robust}
 \footnotesize
 \setlength{\tabcolsep}{2.2pt}

@@ -47,7 +47,25 @@ Region-grouped 5-fold cross-validation over 2,938 wards in 142 districts; five-s
 
 The S2 gain needs both the coverage counts and the graph network: a log-linear model trained with the same counts reaches
 a coverage AUC of 0.720. Where ward-linked records exist, a model trained on them is better at counts and at finding missed wards;
-CARTA is for users who hold only aggregates. See the paper for robustness checks, permutation tests and limits of use.
+CARTA is for users who hold only aggregates.
+
+**Against recent methods** (same folds, seeds and protocol, no tuning; Section 7.5 and Table 7 of the paper;
+[`r4_eval_recent.csv`](paper_experiments/results/revision4/r4_eval_recent.csv)):
+
+| Model (setting S2) | Coverage AUC ↑ | Ward MAE ↓ | Gap AUC ↑ |
+|---|---|---|---|
+| **CARTA-S2** | **0.928** | **29.24** | 0.868 |
+| GraphGPS, linear attention (Rampášek et al., 2022) | 0.903 | 31.21 | 0.839 |
+| SGFormer (Wu et al., 2023) | 0.926 | 32.15 | 0.878 |
+| NAGphormer (Chen et al., 2023) | 0.906 | 33.02 | 0.753 |
+| PE-GNN (Klemmer et al., 2023) | 0.936 | 28.96 | 0.879 |
+| Instance-level loss (Javanmard et al., 2024) | 0.899 | 39.46 | 0.705 |
+| EasyLLP (Busa-Fekete et al., 2023) | 0.909 | 30.51 | 0.866 |
+
+No alternative is significantly better than CARTA-S2 on any task (paired 95% region-block intervals). PE-GNN, which adds
+a coordinate embedding to CARTA's own encoder, is slightly ahead on point estimates, but none of its differences is significant.
+
+See the paper for robustness checks, permutation tests and limits of use.
 
 ## Installation
 ```bash
